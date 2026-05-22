@@ -1,0 +1,20 @@
+namespace EpubReaderSharp.Handlers;
+
+public sealed partial class EpubReaderDeviceHandler
+{
+	static partial void ConfigureWebView(WebView webView)
+	{
+		webView.Margin = new Thickness(0);
+	}
+
+	private static partial ReaderPresentationMode GetPresentationModeCore()
+	{
+		return ReaderPresentationMode.FullPage;
+	}
+
+	static partial void ApplyLayoutCore(Grid layoutRoot, WebView webView, EpubReaderRenderState renderState, EpubReaderSettings settings)
+	{
+		layoutRoot.Padding = new Thickness(0);
+		webView.Margin = new Thickness(0);
+	}
+}

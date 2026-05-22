@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:reader="clr-namespace:EpubReaderSharp;assembly=EpubReaderSharp"
+         xmlns:models="clr-namespace:EpubReaderSharp.Sample.Models"
+         xmlns:viewModels="clr-namespace:EpubReaderSharp.Sample.ViewModels"
+         x:DataType="viewModels:MainPageViewModel"
+             x:Class="EpubReaderSharp.Sample.MainPage">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="16"
+          BackgroundColor="#131416">
+
+        <Grid Grid.Row="0"
+          ColumnDefinitions="*,180,180,Auto,Auto,Auto"
+              ColumnSpacing="12">
+            <VerticalStackLayout Spacing="2">
+        <Label Text="{Binding BookTitle}"
+                       FontAttributes="Bold"
+                       FontSize="24"
+                       TextColor="#F4F1EA" />
+        <Label Text="{Binding BookSubtitle}"
+                       FontSize="12"
+                       TextColor="#C2B59B" />
+            </VerticalStackLayout>
+
+        <Picker Grid.Column="1"
+            Title="Book"
+            ItemsSource="{Binding AvailableBooks}"
+            SelectedItem="{Binding SelectedBook}"
+            ItemDisplayBinding="{Binding DisplayTitle}" />
+
+        <Picker Grid.Column="2"
+            x:Name="FontPicker"
+            Title="Font"
+            ItemsSource="{Binding AvailableFonts}"
+            SelectedItem="{Binding SelectedFont}"
+            ItemDisplayBinding="{Binding DisplayName}"
+            SelectedIndexChanged="OnFontSelectionChanged" />
+
+        <Button Grid.Column="3" Text="A-" Command="{Binding DecreaseFontSizeCommand}" Clicked="OnDebugButtonClicked" />
+        <Button Grid.Column="4" Text="A+" Command="{Binding IncreaseFontSizeCommand}" Clicked="OnDebugButtonClicked" />
+        <Button Grid.Column="5" Text="Theme" Command="{Binding ToggleThemeCommand}" Clicked="OnDebugButtonClicked" />
+        </Grid>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="220,*"
+              ColumnSpacing="16"
+              Margin="0,16,0,16">
+            <Border StrokeThickness="0"
+                    BackgroundColor="#1B1D20"
+                    Padding="12"
+                    StrokeShape="RoundRectangle 20">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Contents"
+                           FontAttributes="Bold"
+                           FontSize="18"
+                           TextColor="#F4F1EA" />
+
+                        <Button Text="Open Book"
+                            Command="{Binding OpenSelectedBookCommand}"
+                            Clicked="OnDebugButtonClicked" />
+
+                    <CollectionView ItemsSource="{Binding TableOfContents}"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="reader:EpubTocEntry">
+                                <Button Text="{Binding Title}"
+                                    Clicked="OnDebugButtonClicked"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.OpenTocEntryCommand}"
+                                        CommandParameter="{Binding Id}" />
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Column="1"
+                    StrokeThickness="0"
+                    BackgroundColor="#F6F1E4"
+                    Padding="0"
+                    StrokeShape="RoundRectangle 28">
+                <reader:EpubReaderView Controller="{Binding Controller}"
+                                       Settings="{Binding Settings}"
+                                       RenderState="{Binding RenderState}" />
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="Auto,*,Auto,Auto"
+              ColumnSpacing="12">
+                <Button Text="Previous"
+                    Command="{Binding PreviousPageCommand}"
+                    Clicked="OnDebugButtonClicked" />
+
+            <Label Grid.Column="1"
+                   VerticalTextAlignment="Center"
+                   TextColor="#F4F1EA"
+                   Text="{Binding LocationText}" />
+
+            <Label Grid.Column="2"
+                   VerticalTextAlignment="Center"
+                   TextColor="#C2B59B"
+                   Text="{Binding PresentationText}" />
+
+                <Button Grid.Column="3"
+                    Text="Next"
+                    Command="{Binding NextPageCommand}"
+                    Clicked="OnDebugButtonClicked" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

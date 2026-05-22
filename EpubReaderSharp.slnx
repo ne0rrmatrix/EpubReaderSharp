@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="EpubReaderSharp.Core/EpubReaderSharp.Core.csproj" />
+  <Project Path="EpubReaderSharp/EpubReaderSharp.csproj" />
+  <Project Path="samples/EpubReaderSharp.Sample/EpubReaderSharp.Sample.csproj" />
+  <Project Path="tests/EpubReaderSharp.Tests/EpubReaderSharp.Tests.csproj" />
+  <Project Path="tests/EpubReaderSharp.DeviceTests/EpubReaderSharp.DeviceTests.csproj" />
+</Solution>
